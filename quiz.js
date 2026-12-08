@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (el.points) el.points.textContent = Number(stats.total_points || 0).toLocaleString();
     if (el.streak) {
       const streak = Number(stats.current_streak || 0);
-      el.streak.textContent = String(streak);r
+      el.streak.textContent = String(streak);
     }
     document.dispatchEvent(new CustomEvent('gns:quiz-updated', { detail: { stats } }));
   }
