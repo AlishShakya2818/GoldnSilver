@@ -204,9 +204,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const footnote = document.querySelector(`.${metal}-card .rate-footnote`);
 
     if (footnote) {
-      const source = currentRecord.source
-        ? `Source: ${currentRecord.source}`
-        : "Published Nepal market rate";
+      const source =
+        currentRecord.source === "formula"
+          ? "Estimate from international prices"
+          : currentRecord.source
+            ? `Source: ${currentRecord.source}`
+            : "Published Nepal market rate";
 
       const updated = currentRecord.updated_at || currentRecord.created_at;
       footnote.textContent = updated
@@ -316,6 +319,7 @@ document.addEventListener("DOMContentLoaded", () => {
       renderRegionalReference();
     }
   }
+  window.gnsReloadNepalRates = loadNepalMarketData;
 
   function renderRegionalReference() {
     const container = $("regionalGrid");
@@ -334,7 +338,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const silver = document.createElement("p");
     silver.textContent = `Silver: ${rates?.silver ? formatNepalMoney(rates.silver) : "Not published"}`;
     const note = document.createElement("small");
-    note.textContent = "Separate city-level quotations are not independently verified here. Confirm the final price with your jeweller.";
+    note.textContent =
+      "Separate city-level quotations are not independently verified here. Confirm the final price with your jeweller.";
     card.append(label, heading, gold, silver, note);
     container.appendChild(card);
   }
@@ -390,7 +395,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (visibleRecords.length === 0) {
       if (emptyMessage) emptyMessage.hidden = false;
       canvas.hidden = true;
-      if (summary) summary.textContent = "Waiting for published historical records";
+      if (summary)
+        summary.textContent = "Waiting for published historical records";
       return;
     }
 
@@ -480,11 +486,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Date labels: first, middle and last, without duplicate labels.
-    const labelIndexes = [...new Set([
-      0,
-      Math.floor((visibleRecords.length - 1) / 2),
-      visibleRecords.length - 1,
-    ])];
+    const labelIndexes = [
+      ...new Set([
+        0,
+        Math.floor((visibleRecords.length - 1) / 2),
+        visibleRecords.length - 1,
+      ]),
+    ];
 
     context.fillStyle = textColor;
     context.textAlign = "center";
@@ -502,9 +510,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const change = latest - first;
       const direction = change > 0 ? "↑" : change < 0 ? "↓" : "—";
 
-      summary.textContent = visibleRecords.length === 1
-        ? "1 published record · A trend will appear after another daily rate is published"
-        : `${visibleRecords.length} published records · ${direction} ${formatNepalMoney(Math.abs(change))} over this period`;
+      summary.textContent =
+        visibleRecords.length === 1
+          ? "1 published record · A trend will appear after another daily rate is published"
+          : `${visibleRecords.length} published records · ${direction} ${formatNepalMoney(Math.abs(change))} over this period`;
     }
   }
 
@@ -660,7 +669,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   }
 
-    /* ---------------------------------------------------------
+  /* ---------------------------------------------------------
      8. LIVE EDITORIAL CONTENT
      Published articles are read from Supabase. No demo articles
      or fabricated market updates are inserted in the frontend.
@@ -683,13 +692,18 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function articleReadTime(body) {
-    const words = String(body || "").trim().split(/\s+/).filter(Boolean).length;
+    const words = String(body || "")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean).length;
     return `${Math.max(1, Math.ceil(words / 220))} MIN READ`;
   }
 
   function normaliseArticle(row) {
     const relation = row.article_categories;
-    const category = Array.isArray(relation) ? relation[0]?.name : relation?.name;
+    const category = Array.isArray(relation)
+      ? relation[0]?.name
+      : relation?.name;
     const body = String(row.body || "").trim();
     const dateValue = row.published_at || row.created_at;
     return {
@@ -700,7 +714,9 @@ document.addEventListener("DOMContentLoaded", () => {
       excerpt: row.excerpt || "",
       deck: row.excerpt || "",
       body,
-      date: dateValue ? formatNepalDate(dateValue.slice(0, 10)) : "Date unavailable",
+      date: dateValue
+        ? formatNepalDate(dateValue.slice(0, 10))
+        : "Date unavailable",
       readTime: articleReadTime(body),
       image: safeImageUrl(row.featured_image_url),
     };
@@ -712,8 +728,10 @@ document.addEventListener("DOMContentLoaded", () => {
       .map((block) => block.trim())
       .filter(Boolean)
       .map((block) => {
-        if (block.startsWith("## ")) return `<h2>${escapeHTML(block.slice(3).trim())}</h2>`;
-        if (block.startsWith("> ")) return `<blockquote>${escapeHTML(block.slice(2).trim())}</blockquote>`;
+        if (block.startsWith("## "))
+          return `<h2>${escapeHTML(block.slice(3).trim())}</h2>`;
+        if (block.startsWith("> "))
+          return `<blockquote>${escapeHTML(block.slice(2).trim())}</blockquote>`;
         return `<p>${escapeHTML(block).replace(/\n/g, "<br>")}</p>`;
       })
       .join("");
@@ -767,8 +785,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const query = searchInput?.value.trim().toLowerCase() || "";
     const category = categoryFilter?.value || "All";
     const filtered = articles.filter((article) => {
-      const matchesCategory = category === "All" || article.category.toLowerCase() === category.toLowerCase();
-      const searchable = [article.title, article.deck, article.excerpt, article.category].join(" ").toLowerCase();
+      const matchesCategory =
+        category === "All" ||
+        article.category.toLowerCase() === category.toLowerCase();
+      const searchable = [
+        article.title,
+        article.deck,
+        article.excerpt,
+        article.category,
+      ]
+        .join(" ")
+        .toLowerCase();
       return matchesCategory && searchable.includes(query);
     });
     articleGrid.innerHTML = filtered.map(createArticleCard).join("");
@@ -784,14 +811,19 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!window.gnsSupabase) {
       if (emptyMessage) {
         emptyMessage.hidden = false;
-        emptyMessage.textContent = "The editorial service is temporarily unavailable.";
+        emptyMessage.textContent =
+          "The editorial service is temporarily unavailable.";
       }
       return;
     }
-    if (articleGrid) articleGrid.innerHTML = '<p class="article-loading">Loading published stories…</p>';
+    if (articleGrid)
+      articleGrid.innerHTML =
+        '<p class="article-loading">Loading published stories…</p>';
     const { data, error } = await window.gnsSupabase
       .from("articles")
-      .select("id,title,slug,excerpt,body,featured_image_url,published_at,created_at,article_categories(name)")
+      .select(
+        "id,title,slug,excerpt,body,featured_image_url,published_at,created_at,article_categories(name)",
+      )
       .eq("status", "published")
       .order("published_at", { ascending: false })
       .limit(30);
@@ -801,21 +833,26 @@ document.addEventListener("DOMContentLoaded", () => {
       if (articleGrid) articleGrid.replaceChildren();
       if (emptyMessage) {
         emptyMessage.hidden = false;
-        emptyMessage.textContent = "Published stories could not be loaded. Please try again later.";
+        emptyMessage.textContent =
+          "Published stories could not be loaded. Please try again later.";
       }
       return;
     }
 
     articles.splice(0, articles.length, ...(data || []).map(normaliseArticle));
     if (categoryFilter) {
-      const existing = new Set([...categoryFilter.options].map((option) => option.value.toLowerCase()));
-      [...new Set(articles.map((article) => article.category))].forEach((category) => {
-        if (existing.has(category.toLowerCase())) return;
-        const option = document.createElement("option");
-        option.value = category;
-        option.textContent = category;
-        categoryFilter.appendChild(option);
-      });
+      const existing = new Set(
+        [...categoryFilter.options].map((option) => option.value.toLowerCase()),
+      );
+      [...new Set(articles.map((article) => article.category))].forEach(
+        (category) => {
+          if (existing.has(category.toLowerCase())) return;
+          const option = document.createElement("option");
+          option.value = category;
+          option.textContent = category;
+          categoryFilter.appendChild(option);
+        },
+      );
     }
     renderFeaturedArticle();
     renderArticles();
@@ -947,7 +984,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (chartSymbol) chartSymbol.textContent = selected.symbol;
 
     if (!widget) {
-      tradingViewContainer.textContent = "TradingView chart element is unavailable.";
+      tradingViewContainer.textContent =
+        "TradingView chart element is unavailable.";
       return;
     }
 

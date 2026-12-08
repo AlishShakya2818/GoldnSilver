@@ -1,42 +1,36 @@
 /*
- * nepal-live.js — keeps the Nepal rate cards current without a page reload.
- * Every 60 s it re-reads today's published rate rows (manual or formula) and
- * updates #goldRate / #silverRate. Load after script.js. Safe to remove.
+ * nepal-live.js — keeps the Nepal rate cards and charts current without a reload.
+ * Every 5 minutes (and when the tab becomes visible again) it asks script.js to
+ * reload today's rates, which re-draws the cards and charts. Safe to remove.
+ * Requires one line in script.js:  window.gnsReloadNepalRates = loadNepalMarketData;
  */
 (() => {
   "use strict";
-  const db = window.gnsSupabase;
-  if (!db) return;
-  const targets = { gold: "goldRate", silver: "silverRate" };
+  const REFRESH_MS = 5 * 60 * 1000;
+  const ids = ["goldRate", "silverRate"];
+  const last = {};
 
-  const nepalToday = () =>
-    new Date(Date.now() + (5 * 60 + 45) * 60000).toISOString().slice(0, 10);
+  const tick = () => {
+    if (!document.hidden && typeof window.gnsReloadNepalRates === "function") {
+      window.gnsReloadNepalRates();
+    }
+  };
 
-  async function refresh() {
-    if (document.hidden) return;
-    try {
-      const { data, error } = await db
-        .from("local_rate_updates")
-        .select("metal, rate")
-        .eq("rate_date", nepalToday())
-        .eq("currency", "NPR")
-        .eq("unit", "tola")
-        .eq("is_published", true);
-      if (error || !data) return;
-      data.forEach(({ metal, rate }) => {
-        const el = document.getElementById(targets[metal]);
-        const value = Number(rate);
-        if (!el || !(value > 0)) return;
-        const next = el.textContent.replace(/\d[\d,]*(\.\d+)?/, Math.round(value).toLocaleString("en-US"));
-        if (/\d/.test(el.textContent) && next !== el.textContent) {
-          el.textContent = next;
-          el.classList.remove("nl-flash");
-          void el.offsetWidth;                 // restart the flash animation
-          el.classList.add("nl-flash");
-        }
-      });
-    } catch (e) { /* keep the last shown rate */ }
-  }
+  // Brief fade when a displayed rate actually changes.
+  const watch = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    last[id] = el.textContent;
+    new MutationObserver(() => {
+      const now = el.textContent;
+      if (now !== last[id] && !/not available/i.test(now) && /\d/.test(last[id] || "")) {
+        el.classList.remove("nl-flash");
+        void el.offsetWidth;
+        el.classList.add("nl-flash");
+      }
+      last[id] = now;
+    }).observe(el, { childList: true, characterData: true, subtree: true });
+  };
 
   const style = document.createElement("style");
   style.textContent =
@@ -45,6 +39,7 @@
     "@media (prefers-reduced-motion:reduce){.nl-flash{animation:none}}";
   document.head.append(style);
 
-  setInterval(refresh, 60000);
-  document.addEventListener("visibilitychange", refresh);
+  ids.forEach(watch);
+  setInterval(tick, REFRESH_MS);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
 })();
