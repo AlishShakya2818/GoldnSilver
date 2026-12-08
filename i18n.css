@@ -1,0 +1,20 @@
+/* i18n.css — language toggle + Nepali typography. Load after style.css. */
+.lang-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 38px; min-width: 46px; padding: 0 12px; margin-right: 8px;
+  border: 1px solid currentColor; border-radius: 999px;
+  background: transparent; color: inherit; cursor: pointer;
+  font: 600 .78rem/1 "DM Sans", "Noto Sans Devanagari", sans-serif; letter-spacing: .04em;
+  opacity: .88; transition: opacity .25s ease, background-color .25s ease, color .25s ease;
+}
+.lang-toggle:hover { opacity: 1; background: var(--gold, #c9a45c); color: var(--ink, #14231d); border-color: transparent; }
+.lang-toggle:focus-visible { outline: 2px solid var(--gold, #c9a45c); outline-offset: 2px; }
+
+/* Devanagari needs its own fonts, looser line-height and no letter-spacing (it breaks conjuncts). */
+html[lang="ne"] body { font-family: "Noto Sans Devanagari", "DM Sans", sans-serif; line-height: 1.7; }
+html[lang="ne"] h1, html[lang="ne"] h2, html[lang="ne"] h3, html[lang="ne"] h4,
+html[lang="ne"] .brand strong {
+  font-family: "Noto Serif Devanagari", "Playfair Display", serif; line-height: 1.35 !important;
+}
+html[lang="ne"] * { letter-spacing: normal !important; text-transform: none !important; }
+html[lang="ne"] .rate-value, html[lang="ne"] [id$="Rate"] { font-family: "DM Sans", "Noto Sans Devanagari", sans-serif; }
