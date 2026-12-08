@@ -24,6 +24,16 @@ document.addEventListener('DOMContentLoaded', () => {
   let submitted = false;
   let guestClaimPromise = null;
   let guestClaimedHash = null;
+  let translation = null;                       // Nepali version of today's question, if any
+  const isNe = () => Boolean(window.gnsI18n && window.gnsI18n.get() === 'ne');
+  async function loadTranslation() {
+    translation = null;
+    if (!assignment || !isNe()) return;
+    const { data } = await client.from('quiz_question_translations')
+      .select('question_text,options').eq('question_id', assignment.question_id).eq('lang', 'ne').maybeSingle();
+    if (data && Array.isArray(data.options) && data.options.length === 4) translation = data;
+  }
+  const optionText = (option, index) => (translation ? translation.options[index] : option.option_text);
 
   function nepalDateKey(date = new Date()) {
     const p = new Intl.DateTimeFormat('en-CA', {
@@ -158,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'quiz-option';
-      button.textContent = `${String.fromCharCode(65 + index)}. ${option.option_text}`;
+      button.textContent = `${String.fromCharCode(65 + index)}. ${optionText(option, index)}`;
       button.setAttribute('aria-pressed', 'false');
       if (result) {
         button.disabled = true;
@@ -185,7 +195,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function showResult(result) {
     renderOptions(result);
     const title = result.correct ? `Correct answer! +${result.points_awarded} points` : 'Not quite — 0 points this time';
-    const answer = result.correct_answer || 'Correct answer unavailable';
+    const correctIndex = options.findIndex(o => o.id === result.correct_option_id);
+    const answer = (translation && correctIndex >= 0) ? translation.options[correctIndex]
+      : (result.correct_answer || 'Correct answer unavailable');
     const explanation = result.explanation || 'Thanks for taking today’s challenge.';
     el.feedback.hidden = false;
     el.feedback.className = `quiz-feedback ${result.correct ? 'is-correct' : 'is-incorrect'}`;
@@ -196,6 +208,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const explanationLine = document.createElement('p');
     explanationLine.textContent = explanation;
     el.feedback.replaceChildren(strong, answerLine, explanationLine);
+    if (translation && assignment) {
+      client.rpc('get_quiz_explanation_ne', { p_assignment_id: assignment.id, p_guest_token_hash: currentUser ? null : guestTokenHash })
+        .then(({ data }) => { if (data) explanationLine.textContent = data; });
+    }
     el.submit.hidden = true;
     if (el.quit) el.quit.hidden = true;
     if (el.loginPrompt) el.loginPrompt.hidden = Boolean(currentUser);
@@ -225,7 +241,8 @@ document.addEventListener('DOMContentLoaded', () => {
       setReminder('Today’s question is being prepared. Please check back later.');
       return false;
     }
-    el.question.textContent = today.quiz_questions.question_text;
+    await loadTranslation();
+    el.question.textContent = translation ? translation.question_text : today.quiz_questions.question_text;
     const result = await getExistingResult();
     if (result) {
       showResult(result);
@@ -313,6 +330,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  document.addEventListener('gns:language', async () => {
+    if (!assignment) return;
+    try { await renderQuiz(); } catch (error) { console.error('Quiz language refresh failed:', error); }
+  });
   el.submit.addEventListener('click', submitAnswer);
   el.quit?.addEventListener('click', quitQuiz);
 
