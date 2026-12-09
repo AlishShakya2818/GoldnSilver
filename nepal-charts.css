@@ -1,0 +1,39 @@
+/* nepal-charts.css — one clean, interactive Nepal rate chart. Load after style.css. */
+.nc-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: clamp(16px, 3vw, 28px); box-shadow: var(--shadow); }
+.nc-controls { display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: space-between; align-items: center; }
+.nc-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--paper); }
+.nc-seg button { border: 0; background: transparent; color: var(--ink-soft); font: 600 .8rem/1 var(--sans); padding: 9px 14px; border-radius: 999px; cursor: pointer; transition: background-color .25s ease, color .25s ease; }
+.nc-seg button:hover { color: var(--ink); }
+.nc-seg button[aria-pressed="true"] { background: var(--green); color: #fff; }
+.nc-now { margin: 22px 0 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.nc-now strong { font: 600 clamp(1.8rem, 5vw, 2.6rem)/1.1 var(--serif); color: var(--ink); }
+.nc-now small { color: var(--muted); font-size: .82rem; }
+.nc-delta { font-weight: 600; font-size: .9rem; }
+.nc-up { color: #2f7d57; } .nc-down { color: #b04a3f; } .nc-flat { color: var(--muted); }
+.nc-box { position: relative; height: 340px; margin-top: 8px; }
+.nc-box svg { width: 100%; height: 100%; display: block; touch-action: pan-y; outline: none; }
+.nc-box svg:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
+.nc-grid line { stroke: var(--line); stroke-width: 1; }
+.nc-axis text { fill: var(--muted); font: 500 11px var(--sans); }
+.nc-line { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.nc-cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; }
+.nc-dot { stroke: var(--surface); stroke-width: 2; }
+.nc-empty { fill: var(--muted); font: 500 14px var(--sans); }
+.nc-tip { position: absolute; transform: translateX(-50%); pointer-events: none; opacity: 0; transition: opacity .15s ease; background: var(--green-dark); color: #fff; border-radius: 8px; padding: 9px 12px; font-size: .78rem; line-height: 1.4; white-space: nowrap; box-shadow: 0 10px 26px rgba(0,0,0,.22); z-index: 3; }
+.nc-tip.show { opacity: 1; }
+.nc-tip strong { display: block; font: 600 .95rem/1.2 var(--sans); }
+.nc-tip i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.nc-tip em { font-style: normal; color: var(--gold-light); margin-left: 6px; }
+.nc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: 18px 0 0; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.nc-stats > div { background: var(--surface); padding: 12px 14px; }
+.nc-stats dt { color: var(--muted); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
+.nc-stats dd { margin: 4px 0 0; font: 600 1rem/1.2 var(--sans); color: var(--ink); }
+.nc-stats small { display: block; margin-top: 2px; color: var(--muted); font-weight: 400; font-size: .74rem; }
+.nc-details { margin-top: 16px; }
+.nc-details summary { cursor: pointer; color: var(--ink-soft); font-size: .85rem; }
+.nc-details table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .85rem; }
+.nc-details th, .nc-details td { text-align: left; padding: 7px 4px; border-bottom: 1px solid var(--line); }
+.nc-details td:last-child, .nc-details th:last-child { text-align: right; }
+.nc-note { margin: 14px 0 0; color: var(--muted); font-size: .76rem; }
+@media (max-width: 620px) { .nc-box { height: 260px; } .nc-stats { grid-template-columns: 1fr; } .nc-seg button { padding: 8px 10px; } }
+@media (prefers-reduced-motion: reduce) { .nc-line { transition: none !important; } }

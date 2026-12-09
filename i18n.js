@@ -163,11 +163,18 @@
     "Your display name and quiz score are visible on the public leaderboard.":"तपाईंको प्रदर्शन नाम र क्विज अङ्क सार्वजनिक लिडरबोर्डमा देखिन्छ।",
     "Your estimated value will appear here.":"तपाईंको अनुमानित मूल्य यहाँ देखिनेछ।","Your name":"तपाईंको नाम","← Back to articles":"← लेखहरूमा फर्कनुहोस्"
   });
+  Object.assign(D, {
+    "6M":"६ महिना","All":"सबै","High":"उच्च","Low":"न्यून","Change":"परिवर्तन","Per tola":"प्रति तोला","Date":"मिति",
+    "Official rate":"आधिकारिक दर","Estimate":"अनुमान","View this range as a table":"यो अवधि तालिकामा हेर्नुहोस्",
+    "Loading history…":"इतिहास लोड हुँदैछ…","Not enough records for this period.":"यो अवधिका लागि पर्याप्त अभिलेख छैन।",
+    "Official rates come from FENEGOSIDA. Days marked as estimates are calculated from international prices.":"आधिकारिक दर FENEGOSIDA बाट आएको हो। अनुमानित भनिएका दिन अन्तर्राष्ट्रिय मूल्यबाट गणना गरिएका हुन्।"
+  });
   const WD = { sunday:"आइतबार", monday:"सोमबार", tuesday:"मंगलबार", wednesday:"बुधबार", thursday:"बिहीबार", friday:"शुक्रबार", saturday:"शनिबार" };
   const dstr = (t) => t.replace(/([A-Za-z]{3,9}) (\d{1,2}), (\d{4})/g, (m, mo, d, y) => `${d} ${mon(mo)} ${y}`);
   const rs = (t) => t.replace(/\bRs\.?/g, "रु.");
   const noise = (t) => !/[A-Za-z]{3,}/.test(t.replace(/\b(Rs|NPR|USD|AM|PM)\b/g, ""));
   const P = [
+    [/^(Latest|Estimate) · (.*)$/, (m, k, d) => `${k === "Latest" ? "पछिल्लो" : "अनुमान"} · ${d}`],
     [/^(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday), ([A-Za-z]+) (\d{1,2}), (\d{4})$/, (m, w, mo, d, y) => `${WD[w.toLowerCase()]}, ${d} ${mon(mo)} ${y}`],
     [/^([A-Za-z]{3}) (\d{1,2}), (\d{4})(, .*)?$/, (m, mo, d, y, t) => `${d} ${mon(mo)} ${y}${t || ""}`],
     [/^Opening rate · (.*) · Deadline (.*)$/, (m, a, b) => `सुरुको दर · ${dstr(a)} · म्याद ${dstr(b)}`],
