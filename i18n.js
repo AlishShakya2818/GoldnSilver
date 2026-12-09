@@ -59,7 +59,49 @@
     "Where will the next published Nepal gold rate move?":"अर्को प्रकाशित नेपाल सुनको दर कता जान्छ?","Higher":"बढ्छ","Lower":"घट्छ",
     "Correct answer":"सही उत्तर","Not quite — 0 points this time":"ठीक भएन — यसपटक ० अङ्क"
   };
+  Object.assign(D, {
+    "01 / VALUE ESTIMATOR":"01 / मूल्य अनुमानक","02 / WEIGHT CONVERTER":"02 / तौल रूपान्तरक",
+    "1 tola = 11.6638 grams.":"1 तोला = 11.6638 ग्राम।","A clearer view of":"अझ स्पष्ट दृष्टिकोण:",
+    "A considered view of gold, silver and the market in Nepal.":"नेपालमा सुन, चाँदी र बजारबारे विचारपूर्ण दृष्टिकोण।",
+    "ABOUT THIS JOURNAL":"यस पत्रिकाबारे","About us":"हाम्रोबारे","Achievements":"उपलब्धिहरू","All time":"सबै समय",
+    "All topics":"सबै विषय","Answer 100 daily questions correctly":"100 दैनिक प्रश्नको सही उत्तर दिनुहोस्",
+    "Approved market perspectives":"स्वीकृत बजार दृष्टिकोणहरू","At least 8 characters":"कम्तीमा 8 अक्षर",
+    "Back to articles":"लेखहरूमा फर्कनुहोस्",
+    "By creating an account, you agree to use the challenge for educational and entertainment purposes.":"खाता बनाउँदा तपाईं यो च्यालेन्ज शैक्षिक र मनोरञ्जनका उद्देश्यले मात्र प्रयोग गर्न सहमत हुनुहुन्छ।",
+    "CHART EMBED: TRADINGVIEW · OANDA SYMBOL":"चार्ट: TradingView · OANDA सङ्केत","COMMUNITY NOTES":"समुदायका टिप्पणी",
+    "Calculate estimate ↗":"अनुमान निकाल्नुहोस् ↗","Century Club":"शतक क्लब",
+    "Choose gold price direction":"सुनको मूल्यको दिशा छान्नुहोस्","Choose international metal chart":"अन्तर्राष्ट्रिय धातु चार्ट छान्नुहोस्",
+    "Choose silver price direction":"चाँदीको मूल्यको दिशा छान्नुहोस्",
+    "City-wise Nepal rates are not available until a verified local source is connected.":"प्रमाणित स्थानीय स्रोत जोडिएसम्म सहरअनुसार नेपाल दर उपलब्ध छैन।",
+    "City-wise Nepal rates will appear here after a verified local source is connected. We are not displaying estimated or invented city prices.":"प्रमाणित स्थानीय स्रोत जोडिएपछि सहरअनुसार नेपाल दर यहाँ देखिनेछ। हामी अनुमानित वा बनावटी सहरको मूल्य देखाउँदैनौं।",
+    "Close":"बन्द गर्नुहोस्","Close account window":"खाता विन्डो बन्द गर्नुहोस्","Close navigation":"नेभिगेसन बन्द गर्नुहोस्",
+    "Comments are reviewed by the site administrator before appearing publicly.":"टिप्पणीहरू सार्वजनिक हुनुअघि साइट प्रशासकले समीक्षा गर्छन्।",
+    "Complete seven consecutive daily quizzes":"लगातार सात दिन दैनिक क्विज पूरा गर्नुहोस्",
+    "Complete thirty consecutive daily quizzes":"लगातार तीस दिन दैनिक क्विज पूरा गर्नुहोस्",
+    "Confirm password":"पासवर्ड पुष्टि गर्नुहोस्","Contact":"सम्पर्क",
+    "Convert between the traditional tola measurement and grams.":"परम्परागत तोला र ग्रामबीच रूपान्तरण गर्नुहोस्।",
+    "Convert weight ↗":"तौल रूपान्तरण गर्नुहोस् ↗",
+    "Create a free account to save your streak, collect badges and track your quiz progress.":"आफ्नो निरन्तरता सुरक्षित राख्न, उपलब्धि चिह्न जम्मा गर्न र क्विज प्रगति हेर्न निःशुल्क खाता बनाउनुहोस्।",
+    "Create account":"खाता बनाउनुहोस्","DEADLINE PASSED":"समय सकियो","Daily challenge":"दैनिक च्यालेन्ज",
+    "Daily quiz notifications":"दैनिक क्विज सूचनाहरू","Daily quiz reminder":"दैनिक क्विज सम्झना","Disclaimer":"अस्वीकरण",
+    "Dismiss reminder":"सम्झना हटाउनुहोस्","Display name":"प्रदर्शन नाम","END OF ARTICLE":"लेखको अन्त्य",
+    "EST. NEPAL":"स्थापित · नेपाल","EXPLORE":"अन्वेषण गर्नुहोस्","Email address":"इमेल ठेगाना","Enter amount":"रकम राख्नुहोस्",
+    "Enter weight":"तौल राख्नुहोस्","Enter your password again":"पासवर्ड फेरि राख्नुहोस्",
+    "Estimate the metal value by weight and purity. Making charges and taxes are not included.":"तौल र शुद्धताका आधारमा धातुको मूल्य अनुमान गर्नुहोस्। बनाइ शुल्क र कर समावेश छैन।",
+    "FACEBOOK UPDATE":"फेसबुक अपडेट","FROM OUR FACEBOOK PAGE":"हाम्रो फेसबुक पेजबाट"
+  });
+  const MON = { jan:"जनवरी", feb:"फेब्रुअरी", mar:"मार्च", apr:"अप्रिल", may:"मे", jun:"जुन",
+    jul:"जुलाई", aug:"अगस्ट", sep:"सेप्टेम्बर", oct:"अक्टोबर", nov:"नोभेम्बर", dec:"डिसेम्बर" };
+  const mon = (w) => MON[w.slice(0, 3).toLowerCase()] || w;
+  const rs = (t) => t.replace(/\bRs\.?/g, "रु.");
+  const noise = (t) => !/[A-Za-z]{3,}/.test(t.replace(/\b(Rs|NPR|USD|AM|PM)\b/g, ""));
   const P = [
+    [/^(\d{1,2}) ([A-Za-z]+) (\d{4})$/, (m, d, mo, y) => `${d} ${mon(mo)} ${y}`],
+    [/^Estimate from international prices · Updated ([A-Za-z]+) (\d+), (.*)$/, (m, mo, d, t) => `अन्तर्राष्ट्रिय मूल्यबाट अनुमानित · अद्यावधिक: ${mon(mo)} ${d}, ${t}`],
+    [/^Updated ([A-Za-z]+) (\d+), (.*)$/, (m, mo, d, t) => `अद्यावधिक: ${mon(mo)} ${d}, ${t}`],
+    [/^(\d+) MIN READ$/, "$1 मिनेट पढाइ"],
+    [/^(\d+)-Day Streak$/, "$1 दिनको निरन्तरता"],
+    [/^(\d+) published records? · (.*) over this period$/, (m, n, c) => `${n} प्रकाशित अभिलेख · ${rs(c)} यस अवधिमा`],
     [/^Per 10g: (.*)$/, "प्रति १० ग्राम: $1"],
     [/^Source: (.*)$/, "स्रोत: $1"],
     [/^Correct answer! \+(\d+) points$/, "सही उत्तर! +$1 अङ्क"],
@@ -88,7 +130,7 @@
       if (!/[A-Za-z]/.test(m[2])) return;
       const ne = tr(m[2]);
       if (ne) { const out = m[1] + ne + m[3]; textRec.set(n, { en: cur, ne: out }); n.nodeValue = out; }
-      else missing.add(norm(m[2]));
+      else if (!noise(m[2])) missing.add(norm(m[2]));
     } else if (rec && cur === rec.ne) { n.nodeValue = rec.en; textRec.delete(n); }
   }
   function applyAttrs(el) {
@@ -100,12 +142,12 @@
       if (lang === "ne") {
         if (rec && cur === rec.ne) return;
         const ne = tr(cur);
-        if (ne) { el.__i18n[a] = { en: cur, ne }; el.setAttribute(a, ne); } else missing.add(norm(cur));
+        if (ne) { el.__i18n[a] = { en: cur, ne }; el.setAttribute(a, ne); } else if (!noise(cur)) missing.add(norm(cur));
       } else if (rec && cur === rec.ne) { el.setAttribute(a, rec.en); delete el.__i18n[a]; }
     });
   }
   function walk(root) {
-    if (root.nodeType === 3) { if (!root.parentElement || !SKIP.has(root.parentElement.tagName)) applyText(root); return; }
+    if (root.nodeType === 3) { if (!root.parentElement || !SKIP.has(root.parentElement.tagName) && !root.parentElement.closest("[data-no-i18n]")) applyText(root); return; }
     if (root.nodeType !== 1 || SKIP.has(root.tagName) || root.closest("[data-no-i18n]")) return;
     applyAttrs(root);
     const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
@@ -144,7 +186,7 @@
 
   function init() {
     button = document.createElement("button");
-    button.type = "button"; button.className = "lang-toggle"; button.id = "langToggle";
+    button.setAttribute("data-no-i18n", ""); button.type = "button"; button.className = "lang-toggle"; button.id = "langToggle";
     button.addEventListener("click", () => setLang(lang === "ne" ? "en" : "ne"));
     const actions = document.querySelector(".header-actions");
     if (actions) actions.prepend(button); else document.body.prepend(button);
