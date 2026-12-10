@@ -1,0 +1,14 @@
+/* nepal-tools.css — market estimate section, converter and jewellery calculator. Load after style.css. */
+.tool-card.tool-wide { grid-column: 1 / -1; }
+.nt-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; margin: 16px 0 0; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.nt-list > div { background: var(--surface); padding: 10px 12px; }
+.nt-list dt { color: var(--muted); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
+.nt-list dd { margin: 3px 0 0; font: 600 1rem/1.2 var(--sans); color: var(--ink); overflow-wrap: anywhere; }
+.nt-total { background: var(--paper); }
+.nt-total dd { font: 600 1.35rem/1.2 var(--serif); }
+.nt-hint { margin: 6px 0 0; color: var(--muted); font-size: .8rem; }
+.nt-hint button { background: none; border: 0; padding: 0; color: var(--gold); cursor: pointer; text-decoration: underline; font: inherit; }
+.nt-fixed { margin: 14px 0 0; color: var(--ink-soft); font-size: .85rem; }
+.nt-est-value { font: 600 clamp(1.9rem, 5vw, 2.6rem)/1.1 var(--serif); color: var(--ink); margin: 14px 0 4px; }
+.nt-up { color: #2f7d57; } .nt-down { color: #b04a3f; } .nt-flat { color: var(--muted); }
+.nt-est-note { margin: 18px 0 0; color: var(--muted); font-size: .8rem; }

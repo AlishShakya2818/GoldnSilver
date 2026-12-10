@@ -179,6 +179,21 @@
   Object.assign(D, {
     "NEPAL RATES · ESTIMATED":"नेपाल दर · अनुमानित","NEPAL RATES · PUBLISHED":"नेपाल दर · प्रकाशित"
   });
+  Object.assign(D, {
+    "INTERNATIONAL MARKET · IN NEPALI RUPEES":"अन्तर्राष्ट्रिय बजार · नेपाली रुपैयाँमा","estimate":"अनुमान",
+    "Calculated from international prices.":"अन्तर्राष्ट्रिय मूल्यबाट गणना गरिएको।","This is not the official Nepal rate.":"यो नेपालको आधिकारिक दर होइन।",
+    "Estimates move with the international market. Official rates are published separately above.":"अनुमान अन्तर्राष्ट्रिय बजारसँगै बदलिन्छ। आधिकारिक दर माथि छुट्टै प्रकाशित हुन्छ।",
+    "Estimated per tola":"प्रति तोला अनुमानित","vs yesterday's estimate":"हिजोको अनुमानको तुलनामा","International price":"अन्तर्राष्ट्रिय मूल्य",
+    "Dollar rate":"डलर दर","Updated":"अद्यावधिक","GOLD · NEPAL":"सुन · नेपाल","Weight":"तौल","converter":"रूपान्तरक",
+    "Convert between tola, aana, lal, grams and more.":"तोला, आना, लाल, ग्राम र अन्य एकाइबीच रूपान्तरण गर्नुहोस्।",
+    "Aana":"आना","Lal":"लाल","Kilogram":"किलोग्राम","Troy ounce":"ट्रोय औंस","03 / JEWELLERY PRICE":"03 / गहनाको मूल्य","Jewellery price":"गहनाको मूल्य",
+    "Estimate the price from weight, jarti and jyala. Fill in your jeweller's figures.":"तौल, जार्ती र ज्यालाबाट मूल्य अनुमान गर्नुहोस्। आफ्नो गहना पसलको तथ्याङ्क भर्नुहोस्।",
+    "Rate per tola (Rs.)":"प्रति तोला दर (रु.)","Net weight":"खुद तौल","Unit":"एकाइ","Jarti (waste) %":"जार्ती (क्षय) %",
+    "Jyala (making charge)":"ज्याला (बनाइ शुल्क)","Jyala is":"ज्याला हो","Total amount":"जम्मा रकम","% of metal value":"धातुको मूल्यको %",
+    "Tax is 0.5% of the metal value.":"कर धातुको मूल्यको ०.५% हो।","Final weight":"अन्तिम तौल","Metal value":"धातुको मूल्य",
+    "Tax (0.5%)":"कर (0.5%)","Jyala":"ज्याला","Total price":"जम्मा मूल्य","Latest published rate":"पछिल्लो प्रकाशित दर",
+    "Use today's estimate":"आजको अनुमान प्रयोग गर्नुहोस्","Estimate only. Ask your jeweller for the final bill.":"अनुमान मात्र। अन्तिम बिल आफ्नो गहना पसलसँग सोध्नुहोस्।"
+  });
   const WD = { sunday:"आइतबार", monday:"सोमबार", tuesday:"मंगलबार", wednesday:"बुधबार", thursday:"बिहीबार", friday:"शुक्रबार", saturday:"शनिबार" };
   const dstr = (t) => t.replace(/([A-Za-z]{3,9}) (\d{1,2}), (\d{4})/g, (m, mo, d, y) => `${d} ${mon(mo)} ${y}`);
   const rs = (t) => t.replace(/\bRs\.?/g, "रु.");
