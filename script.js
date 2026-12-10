@@ -1097,15 +1097,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const infoContent = {
     contact: {
       title: "Contact",
-      text: "For questions, corrections or suggestions, please contact the website administrator. Add your official email address and contact details here before publishing.",
+      text: "For questions, corrections or suggestions, message us on our Facebook Page, Gold N Silver Rates (facebook.com/gsrnepal). We will do our best to reply, but we cannot give investment advice.",
     },
     privacy: {
       title: "Privacy policy",
-      text: "This page should explain what information the website collects, how it is used, whether cookies or analytics services are used, and how visitors can contact the website about their data. Update this policy to reflect the actual services used by the website.",
+      text: "We collect only what the site needs. If you create an account we store your email address, display name and quiz progress (scores, streaks and badges). Your display name and score appear on the public leaderboard only if you opt in. Guests who play the quiz are identified by a random token kept in their browser, and your theme and language choice are also saved in your browser. The site is hosted on Cloudflare, uses Supabase for accounts and data, and loads fonts from Google Fonts, charts from TradingView and posts and pictures from our Facebook Page. These services may process technical data such as your IP address under their own policies. We do not sell personal data. To ask about or delete your data, message us on our Facebook Page.",
     },
     disclaimer: {
       title: "Disclaimer",
-      text: "Nepal retail gold and silver rates shown on this website are published by the site administrator and should be checked against the displayed source and date. Rates are quoted in NPR per tola unless stated otherwise. International spot charts are separate reference information and are not Nepal retail quotations. Individual jeweller prices, making charges and taxes may differ. Website content is for general information and is not financial advice.",
+      text: "Nepal gold and silver rates shown on this website are either entered by the site administrator or estimated automatically from international prices. Estimated rates are labelled and may differ from official FENEGOSIDA rates and should be checked against the displayed source and date. Rates are quoted in NPR per tola unless stated otherwise. International spot charts are separate reference information and are not Nepal retail quotations. Individual jeweller prices, making charges and taxes may differ. Website content is for general information and is not financial advice.",
     },
   };
 

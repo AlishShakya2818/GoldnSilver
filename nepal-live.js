@@ -40,6 +40,23 @@
   document.head.append(style);
 
   ids.forEach(watch);
+  // Top bar: replace the fixed "SOURCE PENDING" text with the real status of today's rates.
+  const label = document.querySelector(".announcement .demo-label");
+  const setLabel = (text) => {
+    if (!label) return;
+    const nodes = [...label.childNodes].filter((n) => n.nodeType === 3 && n.nodeValue.trim());
+    if (nodes.length) { if (nodes[nodes.length - 1].nodeValue.trim() !== text) nodes[nodes.length - 1].nodeValue = "\n        " + text + "\n      "; }
+    else label.append(text);
+  };
+  const syncStatus = () => {
+    const gold = document.getElementById("goldRate"), note = document.querySelector(".gold-card .rate-footnote");
+    if (!gold || !/\d/.test(gold.textContent)) return setLabel("NEPAL RATES · SOURCE PENDING");
+    setLabel(note && /estimate/i.test(note.textContent) ? "NEPAL RATES · ESTIMATED" : "NEPAL RATES · PUBLISHED");
+  };
+  const goldEl = document.getElementById("goldRate");
+  if (goldEl) new MutationObserver(syncStatus).observe(goldEl, { childList: true, characterData: true, subtree: true });
+  setTimeout(syncStatus, 1500); setInterval(syncStatus, 60000);
+
   setInterval(tick, REFRESH_MS);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
 })();

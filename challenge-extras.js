@@ -153,7 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (round.status === "settled" && prediction.is_correct === null) result = "This round was tied. No direction was correct.";
       setMessage(metal, `You predicted ${choice}. ${result}`, "success");
     } else if (!accepting) {
-      setMessage(metal, "This round is no longer accepting predictions. Results will be shown after administrator settlement.");
+      setMessage(metal, "This round is no longer accepting predictions. Results will be shown after the round settles.");
     } else if (!state.user) {
       setMessage(metal, "Choose a direction, then sign in to submit. No entry fee; educational and entertainment use only.");
     } else {

@@ -1,0 +1,6 @@
+/* polish.css — small visual fixes. Load after style.css and the other stylesheets. */
+
+/* Dark theme: the green buttons turn pale sage but kept white text, so they looked washed out
+   until hovered. Use dark text on the pale button instead. */
+html[data-theme="dark"] .button-dark { color: #17251d; }
+html[data-theme="dark"] .button-dark:hover { background: var(--gold); color: #17251d; }
